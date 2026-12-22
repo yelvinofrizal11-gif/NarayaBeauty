@@ -63,8 +63,12 @@ function syncFrontendEnv() {
     ];
 
     for (const target of targets) {
-        if (fs.existsSync(path.dirname(target))) {
-            fs.writeFileSync(target, content, "utf8");
+        try {
+            if (fs.existsSync(path.dirname(target))) {
+                fs.writeFileSync(target, content, "utf8");
+            }
+        } catch (err) {
+            // Abaikan jika berjalan di filesystem read-only (mis. Vercel serverless)
         }
     }
 }

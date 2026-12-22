@@ -33,6 +33,10 @@ app.get("/", (req, res) => {
     res.send("Backend Naraya Beauty berhasil berjalan!");
 });
 
-app.listen(PORT, () => {
-    console.log(`Server Naraya Beauty berjalan di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server Naraya Beauty berjalan di http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
