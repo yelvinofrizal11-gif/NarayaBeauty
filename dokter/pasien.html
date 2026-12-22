@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pasien | Naraya Beauty</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f5f0;
+            color: #38291f;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #38291f;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            color: #d8bd8a;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #6b503c;
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            width: 250px;
+        }
+
+        button {
+            padding: 11px 17px;
+            background: #806044;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f1e8dc;
+        }
+
+        #pesan {
+            margin: 15px 0;
+            color: #806044;
+        }
+
+        .logout {
+            width: 100%;
+            margin-top: 25px;
+            background: #a34c43;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NARAYA BEAUTY</h2>
+
+        <a href="index.html">Dashboard</a>
+        <a href="pasien.html" class="active">Data Pasien</a>
+        <a href="konsultasi.html">Konsultasi Pasien</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="riwayat.html">Riwayat Pemeriksaan</a>
+        <a href="hasil-konsultasi.html">Hasil Konsultasi</a>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="content">
+
+        <div class="header">
+            <h1>Data Pasien</h1>
+            <p>Informasi pelanggan yang terdaftar di Naraya Beauty.</p>
+        </div>
+
+        <div class="table-box">
+
+            <div class="top">
+                <h3>Daftar Pasien</h3>
+
+                <div>
+                    <input
+                        type="text"
+                        id="cariPasien"
+                        placeholder="Cari nama atau email..."
+                        oninput="cariPasien()"
+                    >
+
+                    <button onclick="ambilDataPasien()">
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <p id="pesan">Mengambil data pasien...</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>No. HP</th>
+                            <th>Alamat</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarPasien">
+                        <tr>
+                            <td colspan="5">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/env.js"></script>
+    <script>
+        const API_BASE_URL = (window.ENV && window.ENV.API_BASE_URL) || "http://localhost:3000";
+        const dataDokter = sessionStorage.getItem("dokter");
+
+        if (!dataDokter) {
+            window.location.href = "login.html";
+        }
+
+        let semuaPasien = [];
+
+        async function ambilDataPasien() {
+            const daftar = document.getElementById("daftarPasien");
+            const pesan = document.getElementById("pesan");
+
+            pesan.textContent = "Sedang mengambil data...";
+            daftar.innerHTML = "";
+
+            try {
+                const response = await fetch(
+                    `${API_BASE_URL}/api/dokter/pasien`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Gagal mengambil data");
+                }
+
+                semuaPasien = data;
+                tampilkanPasien(semuaPasien);
+
+                pesan.textContent =
+                    "Total pasien terdaftar: " + semuaPasien.length;
+
+            } catch (error) {
+                pesan.textContent =
+                    "Gagal mengambil data: " + error.message;
+
+                daftar.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            Pastikan backend dan database aktif.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function tampilkanPasien(data) {
+            const daftar = document.getElementById("daftarPasien");
+            daftar.innerHTML = "";
+
+            if (data.length === 0) {
+                daftar.innerHTML = `
+                    <tr>
+                        <td colspan="5">Belum ada pasien terdaftar.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            data.forEach((pasien, index) => {
+                const baris = document.createElement("tr");
+
+                [
+                    index + 1,
+                    pasien.nama,
+                    pasien.email,
+                    pasien.no_hp,
+                    pasien.alamat
+                ].forEach(nilai => {
+                    const td = document.createElement("td");
+                    td.textContent = nilai || "-";
+                    baris.appendChild(td);
+                });
+
+                daftar.appendChild(baris);
+            });
+        }
+
+        function cariPasien() {
+            const kata = document
+                .getElementById("cariPasien")
+                .value.toLowerCase();
+
+            const hasil = semuaPasien.filter(pasien =>
+                (pasien.nama || "").toLowerCase().includes(kata) ||
+                (pasien.email || "").toLowerCase().includes(kata)
+            );
+
+            tampilkanPasien(hasil);
+        }
+
+        function logout() {
+            sessionStorage.removeItem("dokter");
+            window.location.href = "login.html";
+        }
+
+        ambilDataPasien();
+    </script>
+
+</body>
+</html>

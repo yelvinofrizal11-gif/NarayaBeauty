@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Naraya Beauty</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-image">
+            <div class="image-content">
+                <h1>Naraya Beauty.</h1>
+                <p>Your Skin, Our Care.</p>
+            </div>
+        </div>
+
+        <div class="auth-form">
+            <a href="index.html" class="back-link">← Kembali ke Home</a>
+
+            <div class="form-content">
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Masuk ke akun Naraya Beauty kamu.</p>
+
+                <form id="loginForm">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Masukkan email kamu"
+                        required
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
+                    <button type="submit">Login</button>
+                    <p id="pesanLogin"></p>
+                </form>
+
+                <p class="register-text">
+                    Belum punya akun?
+                    <a href="register.html">Daftar Sekarang</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

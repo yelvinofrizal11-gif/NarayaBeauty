@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Dokter | Naraya Beauty</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5eee5;
+        }
+
+        .login-box {
+            width: 90%;
+            max-width: 420px;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            color: #493629;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #493629;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #493629;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #72533c;
+        }
+
+        #pesanLogin {
+            text-align: center;
+            margin-top: 15px;
+            color: #a34c43;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h1>NARAYA BEAUTY</h1>
+        <p class="subtitle">Login khusus Dokter</p>
+
+        <form id="loginDokterForm">
+
+            <label>Email Dokter</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit" id="tombolLogin">
+                Login
+            </button>
+
+            <p id="pesanLogin"></p>
+
+        </form>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+</html>

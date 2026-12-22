@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi | Naraya Beauty</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-image">
+            <div class="image-content">
+                <h1>Naraya Beauty.</h1>
+                <p>Start Your Beauty Journey With Us.</p>
+            </div>
+        </div>
+
+        <div class="auth-form">
+            <a href="index.html" class="back-link">← Kembali ke Home</a>
+
+            <div class="form-content">
+                <h2>Create Account</h2>
+                <p class="subtitle">
+                    Daftar dan mulai perjalanan perawatan kulitmu.
+                </p>
+
+                <form id="registerForm">
+                    <label>Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Masukkan email"
+                        required
+                    >
+
+                    <label>Nomor Telepon</label>
+                    <input
+                        type="tel"
+                        id="no_hp"
+                        placeholder="Masukkan nomor telepon"
+                        required
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Buat password"
+                        minlength="8"
+                        required
+                    >
+
+                    <p id="pesanRegister" role="status"></p>
+
+                    <button type="submit">Daftar Sekarang</button>
+                </form>
+
+                <p class="register-text">
+                    Sudah punya akun?
+                    <a href="login.html">Login di sini</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/register.js"></script>
+
+</body>
+</html>

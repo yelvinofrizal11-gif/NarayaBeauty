@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Store | Naraya Beauty</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff9f7;
+    color: #654b4d;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+header h2 {
+    color: #a65d70;
+    margin: 0;
+}
+
+header a {
+    color: #a65d70;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    padding: 45px 7%;
+    background: #f8e3e5;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #914f60;
+    margin: 0 0 12px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #efd9dc;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.product-image {
+    height: 210px;
+    background: #f9e9ec;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    color: #754f55;
+}
+
+.product-info p {
+    color: #887879;
+    line-height: 1.5;
+    min-height: 42px;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: bold;
+    color: #a65d70;
+}
+
+.buy-btn, .checkout-btn, .pay-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #b97887;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.buy-btn:hover, .checkout-btn:hover, .pay-btn:hover {
+    background: #995e6d;
+}
+
+.section-card {
+    margin-top: 45px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #efd9dc;
+    border-radius: 15px;
+}
+
+.section-card h2 {
+    color: #754f55;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0dddd;
+}
+
+.cart-item p {
+    color: #887879;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-actions button {
+    border: none;
+    background: #f8e3e5;
+    color: #754f55;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #a65d70;
+}
+
+.empty {
+    text-align: center;
+    color: #887879;
+    padding: 20px;
+}
+
+.order-card {
+    border: 1px solid #efd9dc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.order-card h3 {
+    color: #754f55;
+}
+
+.order-card p {
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #fff0d9;
+    color: #9a6a20;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.paid {
+    background: #e4f5e8;
+    color: #327447;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5cccc;
+    border-radius: 8px;
+    margin-top: 10px;
+    background: white;
+}
+
+@media(max-width:600px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Naraya Beauty.</h2>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+    <h1>Beauty Store 🛍️</h1>
+    <p>
+        Temukan produk perawatan kulit pilihan
+        bersama Naraya Beauty.
+    </p>
+</section>
+
+<main class="container">
+
+    <!-- KATALOG PRODUK -->
+    <h2>Our Skincare Products</h2>
+    <p>Temukan perawatan yang sesuai dengan kebutuhan kulitmu.</p>
+
+    <section class="products" id="daftarProduk">
+
+        <div class="product-card">
+            <div class="product-image">🧴</div>
+            <div class="product-info">
+                <h3>Gentle Facial Wash</h3>
+                <p>Pembersih wajah untuk perawatan sehari-hari.</p>
+                <div class="price">Rp75.000</div>
+                <button class="buy-btn" onclick="tambahKeranjang('facial-wash')">
+                    🛒 Beli Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">💧</div>
+            <div class="product-info">
+                <h3>Hydrating Toner</h3>
+                <p>Membantu menjaga kelembapan kulit wajah.</p>
+                <div class="price">Rp85.000</div>
+                <button class="buy-btn" onclick="tambahKeranjang('toner')">
+                    🛒 Beli Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">✨</div>
+            <div class="product-info">
+                <h3>Brightening Serum</h3>
+                <p>Perawatan untuk membantu merawat kulit kusam.</p>
+                <div class="price">Rp120.000</div>
+                <button class="buy-btn" onclick="tambahKeranjang('serum')">
+                    🛒 Beli Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">🌸</div>
+            <div class="product-info">
+                <h3>Moisturizer Cream</h3>
+                <p>Membantu menjaga kelembapan kulit.</p>
+                <div class="price">Rp95.000</div>
+                <button class="buy-btn" onclick="tambahKeranjang('moisturizer')">
+                    🛒 Beli Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">☀️</div>
+            <div class="product-info">
+                <h3>Daily Sunscreen SPF 50</h3>
+                <p>Membantu melindungi kulit dari paparan sinar UV.</p>
+                <div class="price">Rp110.000</div>
+                <button class="buy-btn" onclick="tambahKeranjang('sunscreen')">
+                    🛒 Beli Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">🌿</div>
+            <div class="product-info">
+                <h3>Acne Care Gel</h3>
+                <p>Perawatan untuk kulit yang rentan berjerawat.</p>
+                <div class="price">Rp90.000</div>
+                <button class="buy-btn" onclick="tambahKeranjang('acne-gel')">
+                    🛒 Beli Sekarang
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- KERANJANG -->
+    <section class="section-card" id="keranjang">
+        <h2>🛒 Keranjang Belanja</h2>
+
+        <div id="isiKeranjang">
+            <p class="empty">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="cart-total">
+            Total: <span id="totalHarga">Rp0</span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout / Buat Pesanan
+        </button>
+    </section>
+
+    <!-- RIWAYAT DAN STATUS PESANAN -->
+    <section class="section-card" id="riwayat">
+        <h2>📦 Riwayat Pemesanan</h2>
+        <p>Lihat pesanan dan status pembayaran kamu.</p>
+
+        <div id="daftarPesanan">
+            <p class="empty">Belum ada riwayat pemesanan.</p>
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+// DATA PRODUK
+const daftarProduk = {
+    "facial-wash": {
+        nama: "Gentle Facial Wash",
+        harga: 75000
+    },
+    "toner": {
+        nama: "Hydrating Toner",
+        harga: 85000
+    },
+    "serum": {
+        nama: "Brightening Serum",
+        harga: 120000
+    },
+    "moisturizer": {
+        nama: "Moisturizer Cream",
+        harga: 95000
+    },
+    "sunscreen": {
+        nama: "Daily Sunscreen SPF 50",
+        harga: 110000
+    },
+    "acne-gel": {
+        nama: "Acne Care Gel",
+        harga: 90000
+    }
+};
+
+// CEK LOGIN
+const pelanggan = JSON.parse(
+    sessionStorage.getItem("pelanggan") || "null"
+);
+
+if (!pelanggan) {
+    window.location.href = "login.html";
+}
+
+// AMBIL DATA KERANJANG
+let keranjang = JSON.parse(
+    localStorage.getItem("keranjangNaraya") || "[]"
+);
+
+// AMBIL DATA PESANAN
+let semuaPesanan = JSON.parse(
+    localStorage.getItem("pesananNaraya") || "[]"
+);
+
+function rupiah(angka) {
+    return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function simpanKeranjang() {
+    localStorage.setItem(
+        "keranjangNaraya",
+        JSON.stringify(keranjang)
+    );
+}
+
+// TAMBAH PRODUK
+function tambahKeranjang(id) {
+    const produk = daftarProduk[id];
+
+    const item = keranjang.find(
+        barang => barang.id === id
+    );
+
+    if (item) {
+        item.jumlah++;
+    } else {
+        keranjang.push({
+            id: id,
+            nama: produk.nama,
+            harga: produk.harga,
+            jumlah: 1
+        });
+    }
+
+    simpanKeranjang();
+    tampilkanKeranjang();
+
+    alert(produk.nama + " berhasil masuk keranjang!");
+}
+
+// TAMPILKAN KERANJANG
+function tampilkanKeranjang() {
+    const tempat = document.getElementById("isiKeranjang");
+    const totalElement = document.getElementById("totalHarga");
+
+    tempat.innerHTML = "";
+
+    if (keranjang.length === 0) {
+        tempat.innerHTML =
+            '<p class="empty">Keranjang masih kosong.</p>';
+        totalElement.textContent = "Rp0";
+        return;
+    }
+
+    let total = 0;
+
+    keranjang.forEach((item, index) => {
+        total += item.harga * item.jumlah;
+
+        const baris = document.createElement("div");
+        baris.className = "cart-item";
+
+        const informasi = document.createElement("div");
+
+        const nama = document.createElement("strong");
+        nama.textContent = item.nama;
+
+        const harga = document.createElement("p");
+        harga.textContent =
+            rupiah(item.harga) + " × " + item.jumlah;
+
+        informasi.append(nama, harga);
+
+        const aksi = document.createElement("div");
+        aksi.className = "cart-actions";
+
+        const kurang = document.createElement("button");
+        kurang.textContent = "−";
+        kurang.onclick = () => ubahJumlah(index, -1);
+
+        const jumlah = document.createElement("strong");
+        jumlah.textContent = item.jumlah;
+
+        const tambah = document.createElement("button");
+        tambah.textContent = "+";
+        tambah.onclick = () => ubahJumlah(index, 1);
+
+        const hapus = document.createElement("button");
+        hapus.textContent = "Hapus";
+        hapus.onclick = () => hapusProduk(index);
+
+        aksi.append(kurang, jumlah, tambah, hapus);
+        baris.append(informasi, aksi);
+        tempat.appendChild(baris);
+    });
+
+    totalElement.textContent = rupiah(total);
+}
+
+// UBAH JUMLAH
+function ubahJumlah(index, perubahan) {
+    keranjang[index].jumlah += perubahan;
+
+    if (keranjang[index].jumlah <= 0) {
+        keranjang.splice(index, 1);
+    }
+
+    simpanKeranjang();
+    tampilkanKeranjang();
+}
+
+// HAPUS PRODUK
+function hapusProduk(index) {
+    keranjang.splice(index, 1);
+    simpanKeranjang();
+    tampilkanKeranjang();
+}
+
+// CHECKOUT
+function checkout() {
+    if (keranjang.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    const total = keranjang.reduce(
+        (jumlah, item) => jumlah + item.harga * item.jumlah,
+        0
+    );
+
+    const pesanan = {
+        id: "NB" + Date.now(),
+        email: pelanggan.email,
+        nama: pelanggan.nama,
+        tanggal: new Date().toLocaleString("id-ID"),
+        produk: keranjang.map(item => ({...item})),
+        total: total,
+        metode: "-",
+        pembayaran: "Belum dibayar",
+        status: "Menunggu pembayaran"
+    };
+
+    semuaPesanan.push(pesanan);
+
+    localStorage.setItem(
+        "pesananNaraya",
+        JSON.stringify(semuaPesanan)
+    );
+
+    keranjang = [];
+    simpanKeranjang();
+
+    tampilkanKeranjang();
+    tampilkanPesanan();
+
+    alert("Pesanan berhasil dibuat!");
+
+    document.getElementById("riwayat").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// TAMPILKAN RIWAYAT PESANAN
+function tampilkanPesanan() {
+    const tempat = document.getElementById("daftarPesanan");
+
+    const pesananPelanggan = semuaPesanan.filter(
+        item => item.email === pelanggan.email
+    );
+
+    tempat.innerHTML = "";
+
+    if (pesananPelanggan.length === 0) {
+        tempat.innerHTML =
+            '<p class="empty">Belum ada riwayat pemesanan.</p>';
+        return;
+    }
+
+    [...pesananPelanggan].reverse().forEach(pesanan => {
+        const kartu = document.createElement("div");
+        kartu.className = "order-card";
+
+        const judul = document.createElement("h3");
+        judul.textContent = "Pesanan " + pesanan.id;
+
+        const tanggal = document.createElement("p");
+        tanggal.textContent = "Tanggal: " + pesanan.tanggal;
+
+        const status = document.createElement("p");
+        status.innerHTML = "<strong>Status Pesanan:</strong> ";
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "status";
+        statusBadge.textContent = pesanan.status;
+
+        status.appendChild(statusBadge);
+
+        const daftarProduk = document.createElement("div");
+
+        pesanan.produk.forEach(item => {
+            const baris = document.createElement("p");
+            baris.textContent =
+                item.nama + " × " + item.jumlah +
+                " — " + rupiah(item.harga * item.jumlah);
+
+            daftarProduk.appendChild(baris);
+        });
+
+        const total = document.createElement("h3");
+        total.textContent = "Total: " + rupiah(pesanan.total);
+
+        const pembayaran = document.createElement("p");
+        pembayaran.innerHTML =
+            "<strong>Status Pembayaran:</strong> " +
+            pesanan.pembayaran;
+
+        const metode = document.createElement("p");
+        metode.textContent =
+            "Metode pembayaran: " + pesanan.metode;
+
+        kartu.append(
+            judul,
+            tanggal,
+            status,
+            daftarProduk,
+            total,
+            pembayaran,
+            metode
+        );
+
+        // PILIH METODE PEMBAYARAN
+        if (pesanan.pembayaran === "Belum dibayar") {
+            const pilihan = document.createElement("select");
+
+            pilihan.innerHTML = `
+                <option value="">Pilih metode pembayaran</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="E-Wallet">E-Wallet</option>
+                <option value="COD">COD (Bayar di Tempat)</option>
+            `;
+
+            const tombol = document.createElement("button");
+            tombol.className = "pay-btn";
+            tombol.textContent = "Konfirmasi Pembayaran";
+
+            tombol.onclick = function() {
+                if (!pilihan.value) {
+                    alert("Silakan pilih metode pembayaran.");
+                    return;
+                }
+
+                if (pilihan.value === "COD") {
+                    pesanan.metode = "COD";
+                    pesanan.pembayaran = "Bayar saat barang diterima";
+                    pesanan.status = "Menunggu konfirmasi pesanan";
+                } else {
+                    const setuju = confirm(
+                        "Ini simulasi pembayaran. Tandai pembayaran sebagai berhasil?"
+                    );
+
+                    if (!setuju) return;
+
+                    pesanan.metode = pilihan.value;
+                    pesanan.pembayaran = "Sudah dibayar (simulasi)";
+                    pesanan.status = "Diproses";
+                }
+
+                localStorage.setItem(
+                    "pesananNaraya",
+                    JSON.stringify(semuaPesanan)
+                );
+
+                tampilkanPesanan();
+                alert("Informasi pembayaran berhasil diperbarui.");
+            };
+
+            kartu.append(pilihan, tombol);
+        }
+
+        tempat.appendChild(kartu);
+    });
+}
+
+// TAMPILKAN DATA SAAT HALAMAN DIBUKA
+tampilkanKeranjang();
+tampilkanPesanan();
+
+</script>
+
+</body>
+</html>

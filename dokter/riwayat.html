@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pemeriksaan | Naraya Beauty</title>
+    <link rel="stylesheet" href="css/doctor.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>NARAYA BEAUTY.</h2>
+    <p>DOCTOR PORTAL</p>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pasien.html">Data Pasien</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="jadwal.html">Jadwal Praktik</a>
+        <a href="riwayat.html" class="active">Riwayat Pemeriksaan</a>
+    </nav>
+
+    <a href="login.html" class="logout">Logout</a>
+</aside>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <small>DOCTOR WORKSPACE</small>
+            <h1>Riwayat Pemeriksaan</h1>
+            <p>Catatan pemeriksaan dan perawatan pasien.</p>
+        </div>
+
+        <div class="doctor-profile">
+            <strong>DR</strong>
+            <span>Dr. Naraya<br>Beauty Specialist</span>
+        </div>
+    </header>
+
+    <section class="appointments">
+        <h2>Riwayat Pasien</h2>
+
+        <input
+            type="text"
+            id="searchRiwayat"
+            placeholder="Cari nama pasien..."
+            style="padding:12px;width:100%;margin-bottom:20px;border:1px solid #ddd;border-radius:8px;"
+        >
+
+        <button onclick="tambahRiwayat()" class="btn-tambah">
+            + Tambah Pemeriksaan
+        </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Pasien</th>
+                    <th>Tanggal</th>
+                    <th>Keluhan</th>
+                    <th>Diagnosis</th>
+                    <th>Perawatan</th>
+                </tr>
+            </thead>
+
+            <tbody id="daftarRiwayat">
+                <tr>
+                    <td>1</td>
+                    <td>Alya Putri</td>
+                    <td>20/12/2026</td>
+                    <td>Jerawat</td>
+                    <td>Jerawat ringan</td>
+                    <td>Facial Acne Care</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Nadia Safitri</td>
+                    <td>19/12/2026</td>
+                    <td>Kulit sensitif</td>
+                    <td>Sensitivitas kulit</td>
+                    <td>Gentle Skin Care</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Putri Amelia</td>
+                    <td>18/12/2026</td>
+                    <td>Kulit kusam</td>
+                    <td>Kulit dehidrasi</td>
+                    <td>Hydrating Treatment</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+<script>
+function tambahRiwayat() {
+    let nama = prompt("Masukkan nama pasien:");
+    if (!nama) return;
+
+    let tanggal = prompt("Masukkan tanggal pemeriksaan:");
+    if (!tanggal) return;
+
+    let keluhan = prompt("Masukkan keluhan pasien:");
+    if (!keluhan) return;
+
+    let diagnosis = prompt("Masukkan diagnosis:");
+    if (!diagnosis) return;
+
+    let perawatan = prompt("Masukkan jenis perawatan:");
+    if (!perawatan) return;
+
+    let tabel = document.getElementById("daftarRiwayat");
+    let baris = tabel.insertRow();
+
+    baris.innerHTML = `
+        <td>${tabel.rows.length}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    `;
+
+    baris.cells[1].textContent = nama;
+    baris.cells[2].textContent = tanggal;
+    baris.cells[3].textContent = keluhan;
+    baris.cells[4].textContent = diagnosis;
+    baris.cells[5].textContent = perawatan;
+}
+
+document.getElementById("searchRiwayat").addEventListener("input", function() {
+    let keyword = this.value.toLowerCase();
+
+    document.querySelectorAll("#daftarRiwayat tr").forEach(baris => {
+        baris.style.display =
+            baris.innerText.toLowerCase().includes(keyword) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

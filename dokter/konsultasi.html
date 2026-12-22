@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultasi Pasien | Naraya Beauty</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f5f0;
+            color: #38291f;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #38291f;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            color: #d8bd8a;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #6b503c;
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 11px 17px;
+            background: #806044;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #62452f;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f1e8dc;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .status-button {
+            margin-top: 7px;
+        }
+
+        #pesan {
+            margin: 15px 0;
+            color: #806044;
+        }
+
+        .logout {
+            width: 100%;
+            margin-top: 25px;
+            background: #a34c43;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NARAYA BEAUTY</h2>
+
+        <a href="index.html">Dashboard</a>
+        <a href="pasien.html">Data Pasien</a>
+        <a href="konsultasi.html" class="active">Konsultasi Pasien</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="riwayat.html">Riwayat Pemeriksaan</a>
+        <a href="hasil-konsultasi.html">Hasil Konsultasi</a>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="content">
+
+        <div class="header">
+            <h1>Konsultasi Pasien</h1>
+            <p>Kelola keluhan dan status konsultasi pasien.</p>
+        </div>
+
+        <div class="box">
+
+            <div class="top">
+                <h3>Daftar Konsultasi</h3>
+                <button onclick="ambilKonsultasi()">Refresh Data</button>
+            </div>
+
+            <p id="pesan">Mengambil data konsultasi...</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Pasien</th>
+                            <th>Keluhan</th>
+                            <th>Jenis Kulit</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarKonsultasi">
+                        <tr>
+                            <td colspan="6">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/env.js"></script>
+    <script>
+        const API_BASE_URL = (window.ENV && window.ENV.API_BASE_URL) || "http://localhost:3000";
+        if (!sessionStorage.getItem("dokter")) {
+            window.location.href = "login.html";
+        }
+
+        let semuaKonsultasi = [];
+
+        async function ambilKonsultasi() {
+            const daftar = document.getElementById("daftarKonsultasi");
+            const pesan = document.getElementById("pesan");
+
+            pesan.textContent = "Sedang mengambil data...";
+            daftar.innerHTML = "";
+
+            try {
+                const response = await fetch(
+                    `${API_BASE_URL}/api/dokter/konsultasi`
+                );
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(hasil.message || "Gagal mengambil data.");
+                }
+
+                semuaKonsultasi = Array.isArray(hasil)
+                    ? hasil
+                    : hasil.data || [];
+
+                tampilkanKonsultasi();
+
+                pesan.textContent =
+                    "Total konsultasi: " + semuaKonsultasi.length;
+
+            } catch (error) {
+                pesan.textContent = "Gagal mengambil data: " + error.message;
+
+                daftar.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            Periksa koneksi backend dan endpoint konsultasi.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function buatSel(baris, isi) {
+            const td = document.createElement("td");
+            td.textContent = isi || "-";
+            baris.appendChild(td);
+            return td;
+        }
+
+        function tampilkanKonsultasi() {
+            const daftar = document.getElementById("daftarKonsultasi");
+            daftar.innerHTML = "";
+
+            if (semuaKonsultasi.length === 0) {
+                daftar.innerHTML = `
+                    <tr>
+                        <td colspan="6">Belum ada konsultasi dari pasien.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            semuaKonsultasi.forEach((item, index) => {
+                const baris = document.createElement("tr");
+
+                buatSel(baris, index + 1);
+
+                buatSel(
+                    baris,
+                    item.nama_pasien || item.nama_pelanggan || item.nama
+                );
+
+                buatSel(baris, item.keluhan);
+
+                buatSel(baris, item.jenis_kulit);
+
+                buatSel(
+                    baris,
+                    item.created_at
+                        ? new Date(item.created_at).toLocaleString("id-ID")
+                        : "-"
+                );
+
+                const kolomStatus = document.createElement("td");
+
+                const pilihan = document.createElement("select");
+
+                ["Menunggu", "Diproses", "Selesai"].forEach(status => {
+                    const option = document.createElement("option");
+                    option.value = status;
+                    option.textContent = status;
+                    pilihan.appendChild(option);
+                });
+
+                pilihan.value = item.status || "Menunggu";
+
+                const tombol = document.createElement("button");
+                tombol.textContent = "Simpan Status";
+                tombol.className = "status-button";
+
+                tombol.addEventListener("click", function() {
+                    ubahStatus(item.id_konsultasi, pilihan.value, tombol);
+                });
+
+                kolomStatus.appendChild(pilihan);
+                kolomStatus.appendChild(document.createElement("br"));
+                kolomStatus.appendChild(tombol);
+
+                baris.appendChild(kolomStatus);
+                daftar.appendChild(baris);
+            });
+        }
+
+        async function ubahStatus(id, status, tombol) {
+            if (!id) {
+                alert("ID konsultasi tidak ditemukan.");
+                return;
+            }
+
+            tombol.disabled = true;
+            tombol.textContent = "Menyimpan...";
+
+            try {
+                const response = await fetch(
+                    `${API_BASE_URL}/api/dokter/konsultasi/${id}/status`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ status: status })
+                    }
+                );
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(hasil.message || "Gagal mengubah status.");
+                }
+
+                alert("Status konsultasi berhasil diperbarui!");
+                await ambilKonsultasi();
+
+            } catch (error) {
+                alert("Gagal menyimpan status: " + error.message);
+            } finally {
+                tombol.disabled = false;
+                tombol.textContent = "Simpan Status";
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem("dokter");
+            window.location.href = "login.html";
+        }
+
+        ambilKonsultasi();
+    </script>
+
+</body>
+</html>

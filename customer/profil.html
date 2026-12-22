@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya | Naraya Beauty</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f6;
+            color: #503b3b;
+        }
+
+        header {
+            background: #f3d8d8;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #8c555d;
+        }
+
+        header a {
+            color: #70464c;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #87545b;
+            margin-bottom: 10px;
+        }
+
+        .deskripsi {
+            color: #8b7777;
+            margin-bottom: 25px;
+        }
+
+        .profil-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #f3d8d8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .data {
+            margin: 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1e5e5;
+        }
+
+        .data label {
+            display: block;
+            color: #967d7d;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .data p {
+            font-size: 16px;
+        }
+
+        button {
+            background: #b97882;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>NARAYA BEAUTY.</h2>
+    <a href="dashboard.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+    <h1>Profil Saya</h1>
+    <p class="deskripsi">
+        Informasi akun pelanggan Naraya Beauty.
+    </p>
+
+    <section class="profil-card">
+        <div class="avatar">👤</div>
+
+        <h2 id="nama">Nama Pelanggan</h2>
+
+        <div class="data">
+            <label>ID Pelanggan</label>
+            <p id="id">-</p>
+        </div>
+
+        <div class="data">
+            <label>Nama Lengkap</label>
+            <p id="namaLengkap">-</p>
+        </div>
+
+        <div class="data">
+            <label>Email</label>
+            <p id="email">-</p>
+        </div>
+
+        <button onclick="logout()">Keluar dari Akun</button>
+    </section>
+</main>
+
+<script>
+    const pelanggan = JSON.parse(
+        sessionStorage.getItem("pelanggan")
+    );
+
+    if (!pelanggan) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("nama").textContent =
+            pelanggan.nama;
+
+        document.getElementById("namaLengkap").textContent =
+            pelanggan.nama;
+
+        document.getElementById("email").textContent =
+            pelanggan.email;
+
+        document.getElementById("id").textContent =
+            pelanggan.id_pelanggan;
+    }
+
+    function logout() {
+        sessionStorage.removeItem("pelanggan");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf7;
+}
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    padding: 25px;
+    gap: 30px;
+}
+
+.auth-image {
+    flex: 1;
+    background:
+        linear-gradient(
+            rgba(90, 60, 60, 0.15),
+            rgba(90, 60, 60, 0.15)
+        ),
+        url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1200");
+
+    background-size: cover;
+    background-position: center;
+    border-radius: 25px;
+    display: flex;
+    align-items: end;
+    padding: 50px;
+}
+
+.image-content {
+    color: white;
+}
+
+.image-content h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.image-content p {
+    font-size: 16px;
+}
+
+.auth-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 45px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #a77d7d;
+    font-size: 14px;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+}
+
+.form-content h2 {
+    color: #604b48;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #938582;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form label {
+    color: #604b48;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+form input {
+    padding: 15px;
+    border: 1px solid #eadbd7;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    margin-bottom: 10px;
+}
+
+form input:focus {
+    border-color: #d49a9c;
+}
+
+form button {
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    background: #d49a9c;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+form button:hover {
+    background: #bd8588;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #938582;
+    font-size: 14px;
+}
+
+.register-text a {
+    color: #c78388;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-image {
+        display: none;
+    }
+
+    .auth-form {
+        padding: 20px;
+    }
+}

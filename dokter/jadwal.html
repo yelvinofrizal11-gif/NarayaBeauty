@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Praktik | Naraya Beauty</title>
+    <link rel="stylesheet" href="css/doctor.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>NARAYA BEAUTY.</h2>
+    <p>DOCTOR PORTAL</p>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pasien.html">Data Pasien</a>
+        <a href="konsultasi.html">Konsultasi</a>
+        <a href="jadwal.html" class="active">Jadwal Praktik</a>
+        <a href="riwayat.html">Riwayat Pemeriksaan</a>
+    </nav>
+
+    <a href="login.html" class="logout">Logout</a>
+</aside>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <small>DOCTOR WORKSPACE</small>
+            <h1>Jadwal Praktik</h1>
+            <p>Atur jadwal praktik dan konsultasi dokter.</p>
+        </div>
+
+        <div class="doctor-profile">
+            <strong>DR</strong>
+            <span>Dr. Naraya<br>Beauty Specialist</span>
+        </div>
+    </header>
+
+    <section class="appointments">
+        <h2>Jadwal Praktik Mingguan</h2>
+
+        <button class="btn-tambah" onclick="tambahJadwal()">
+            + Tambah Jadwal
+        </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Hari</th>
+                    <th>Jam Praktik</th>
+                    <th>Jenis Layanan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="daftarJadwal">
+                <tr>
+                    <td>1</td>
+                    <td>Senin</td>
+                    <td>09.00 - 12.00 WIB</td>
+                    <td>Konsultasi Kulit</td>
+                    <td>Aktif</td>
+                    <td><button onclick="editJadwal(this)">Edit</button>
+                    <button onclick="hapusJadwal(this)">Hapus</button></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Selasa</td>
+                    <td>09.00 - 12.00 WIB</td>
+                    <td>Perawatan Wajah</td>
+                    <td>Aktif</td>
+                    <td><button onclick="editJadwal(this)">Edit</button>
+                    <button onclick="hapusJadwal(this)">Hapus</button></td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Rabu</td>
+                    <td>13.00 - 16.00 WIB</td>
+                    <td>Konsultasi Kulit</td>
+                    <td>Aktif</td>
+                    <td><button onclick="editJadwal(this)">Edit</button>
+                    <button onclick="hapusJadwal(this)">Hapus</button></td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Kamis</td>
+                    <td>09.00 - 12.00 WIB</td>
+                    <td>Perawatan Wajah</td>
+                    <td>Aktif</td>
+                    <td><button onclick="editJadwal(this)">Edit</button>
+                    <button onclick="hapusJadwal(this)">Hapus</button></td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Jumat</td>
+                    <td>09.00 - 11.00 WIB</td>
+                    <td>Konsultasi Kulit</td>
+                    <td>Terbatas</td>
+                    <td><button onclick="editJadwal(this)">Edit</button>
+                    <button onclick="hapusJadwal(this)">Hapus</button></td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>Sabtu</td>
+                    <td>09.00 - 12.00 WIB</td>
+                    <td>Perawatan Wajah</td>
+                    <td>Aktif</td>
+                    <td><button onclick="editJadwal(this)">Edit</button>
+                    <button onclick="hapusJadwal(this)">Hapus</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+<script>
+function tambahJadwal() {
+    let hari = prompt("Masukkan hari praktik:");
+    if (!hari) return;
+
+    let jam = prompt("Masukkan jam praktik:");
+    if (!jam) return;
+
+    let layanan = prompt("Masukkan jenis layanan:");
+    if (!layanan) return;
+
+    let tabel = document.getElementById("daftarJadwal");
+    let nomor = tabel.rows.length + 1;
+
+    let baris = tabel.insertRow();
+
+    baris.innerHTML = `
+        <td>${nomor}</td>
+        <td>${hari}</td>
+        <td>${jam}</td>
+        <td>${layanan}</td>
+        <td>Aktif</td>
+        <td>
+            <button onclick="editJadwal(this)">Edit</button>
+            <button onclick="hapusJadwal(this)">Hapus</button>
+        </td>
+    `;
+}
+
+function editJadwal(tombol) {
+    let baris = tombol.closest("tr");
+
+    let hari = prompt("Ubah hari:", baris.cells[1].textContent);
+    if (!hari) return;
+
+    let jam = prompt("Ubah jam:", baris.cells[2].textContent);
+    if (!jam) return;
+
+    let layanan = prompt("Ubah layanan:", baris.cells[3].textContent);
+    if (!layanan) return;
+
+    baris.cells[1].textContent = hari;
+    baris.cells[2].textContent = jam;
+    baris.cells[3].textContent = layanan;
+}
+
+function hapusJadwal(tombol) {
+    if (confirm("Yakin ingin menghapus jadwal ini?")) {
+        tombol.closest("tr").remove();
+
+        document.querySelectorAll("#daftarJadwal tr").forEach((baris, index) => {
+            baris.cells[0].textContent = index + 1;
+        });
+    }
+}
+</script>
+
+</body>
+</html>

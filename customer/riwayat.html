@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Konsultasi | Naraya Beauty</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f6;
+            color: #503b3b;
+        }
+
+        header {
+            background: #f3d8d8;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #8c555d;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #70464c;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #87545b;
+            margin-bottom: 10px;
+        }
+
+        .deskripsi {
+            color: #8b7777;
+            margin-bottom: 25px;
+        }
+
+        .riwayat {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        .kosong {
+            text-align: center;
+            padding: 40px 10px;
+            color: #927f7f;
+        }
+
+        .item {
+            border: 1px solid #f0dddd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .item h3 {
+            color: #87545b;
+            margin-bottom: 10px;
+        }
+
+        .item p {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff0d5;
+            color: #946b25;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .catatan {
+            background: #fff6f6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>NARAYA BEAUTY.</h2>
+    <a href="dashboard.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+    <h1>Riwayat Konsultasi</h1>
+    <p class="deskripsi">
+        Lihat daftar dan perkembangan konsultasi kulit kamu.
+    </p>
+
+    <section class="riwayat" id="daftarRiwayat">
+        <div class="kosong">
+            Memuat riwayat konsultasi...
+        </div>
+    </section>
+</main>
+
+<script>
+    const pelanggan = JSON.parse(
+        sessionStorage.getItem("pelanggan")
+    );
+
+    const daftar = document.getElementById("daftarRiwayat");
+
+    if (!pelanggan) {
+        window.location.href = "login.html";
+    } else {
+        daftar.innerHTML = `
+            <div class="kosong">
+                <h3>Belum Ada Riwayat Konsultasi</h3>
+                <p>Riwayat konsultasi kamu akan muncul di sini.</p>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
